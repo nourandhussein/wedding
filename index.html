@@ -400,7 +400,6 @@
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
   // ----- RSVP (writes directly to the couple's Google Sheet) -----
-  // Paste your Google Apps Script web app URL between the quotes below:
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwqvlIj3qLm8Li3kkFCLZflDKStKdpkfB9eq1wrRSF-LyJ81xNq1mvz6WEdHz3g4rFpQQ/exec';
   const sendBtn = document.getElementById('r-send');
   sendBtn.addEventListener('click', async ()=>{
