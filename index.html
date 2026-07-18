@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Nour &amp; Hussein — Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#fbf8f1;
+    --cream:#f5eedf;
+    --champagne:#efe5d0;
+    --sand:#e3d5b8;
+    --gold:#bfa065;
+    --gold-light:#dcc9a0;
+    --taupe:#6b6156;
+    --taupe-deep:#4a4238;
+    --ink:#5a5348;
+    --script:'Great Vibes',cursive;
+    --serif:'Cormorant Garamond',serif;
+    --sans:'Jost',sans-serif;
+    --arabic:'Amiri',serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--serif);
+    background:var(--ivory);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+
+  /* ---------- ENVELOPE INTRO (full-screen, tap the wax seal) ---------- */
+  #intro{
+    position:fixed;inset:0;z-index:100;
+    background:#f3eee2;
+    cursor:pointer;overflow:hidden;
+    transition:opacity 1.2s ease, visibility 1.2s;
+  }
+  #intro.opened{opacity:0;visibility:hidden}
+  .pane{
+    position:absolute;inset:-2%;
+    transition:transform 1.1s cubic-bezier(.6,0,.3,1), opacity 1.1s ease;
+  }
+  .pane-a{ /* lower-left panel of the envelope */
+    clip-path:polygon(0 0,0 100%,100% 100%);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.5 0 0 0 0 0.42 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(135deg,#fdfbf5 45%,#ece5d3 100%);
+  }
+  .pane-b{ /* upper-right panel */
+    clip-path:polygon(0 0,100% 0,100% 100%);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.5 0 0 0 0 0.42 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(315deg,#f2ebda 30%,#faf6ec 100%);
+  }
+  #intro.opening .pane-a{transform:translate(-14%,14%);opacity:0}
+  #intro.opening .pane-b{transform:translate(14%,-14%);opacity:0}
+  .seam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .8s}
+  #intro.opening .seam{opacity:0}
+  .wax{
+    position:absolute;left:50%;top:50%;
+    width:min(46vw,190px);height:auto;
+    filter:drop-shadow(0 3px 5px rgba(90,72,40,.35)) drop-shadow(0 14px 26px rgba(107,97,86,.3));
+    transition:opacity .5s, transform .5s;
+    transform:translate(-50%,-50%);
+    animation:waxpulse 3.4s ease-in-out infinite;
+    z-index:2;
+  }
+  @keyframes waxpulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.035)}}
+  #intro.opening .wax{opacity:0;transform:translate(-50%,-50%) scale(.55);animation:none}
+  .intro-hint{
+    position:absolute;left:50%;transform:translateX(-50%);
+    bottom:calc(2.4rem + env(safe-area-inset-bottom));
+    font-family:var(--sans);font-weight:300;letter-spacing:.35em;
+    text-transform:uppercase;font-size:.72rem;color:var(--taupe);
+    animation:pulse 2.4s ease-in-out infinite;
+    z-index:2;
+  }
+  @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+  /* ---------- REVEAL SEQUENCE (plays after envelope) ---------- */
+  .stage{
+    min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:3rem 1.5rem;position:relative;
+  }
+  #hero{
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(191,160,101,.12), transparent 55%),
+      var(--ivory);
+  }
+  .corner{
+    position:absolute;width:150px;opacity:0;transition:opacity 1.6s ease .4s;
+    pointer-events:none;
+  }
+  .corner.tl{top:14px;left:14px}
+  .corner.br{bottom:14px;right:14px;transform:rotate(180deg)}
+  body.play .corner{opacity:.9}
+
+  .ornament{width:44px;height:44px;margin-bottom:1.2rem}
+  .bismillah{
+    font-family:var(--arabic);
+    font-size:clamp(1.25rem,4.5vw,1.6rem);
+    color:var(--taupe);
+    margin-bottom:1.4rem;
+    direction:rtl;
+  }
+  .eyebrow{
+    font-family:var(--sans);font-weight:300;letter-spacing:.4em;text-transform:uppercase;
+    font-size:.7rem;color:var(--gold);margin-bottom:1.6rem;
+  }
+  .names{
+    font-family:var(--serif);font-weight:500;color:var(--taupe-deep);
+    font-size:clamp(2.4rem,10vw,4.2rem);line-height:1.18;letter-spacing:.02em;
+  }
+  .amp{font-family:var(--script);color:var(--gold);font-size:clamp(1.8rem,7vw,2.6rem);display:block;margin:.25rem 0;font-weight:400}
+  .invite-line{
+    font-size:1.05rem;font-style:italic;color:#8a7f6f;margin-top:1.8rem;max-width:30ch;
+  }
+  .date-block{margin-top:2.4rem;display:flex;align-items:center;gap:1.1rem;justify-content:center}
+  .date-block .rule{width:56px;height:1px;background:var(--gold)}
+  .date-block .day{font-family:var(--sans);font-weight:300;letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;color:var(--taupe)}
+  .date-block .num{font-size:2.6rem;font-weight:500;color:var(--taupe-deep);line-height:1}
+  .date-mid{display:flex;flex-direction:column;gap:.35rem;align-items:center}
+  .scroll-cue{
+    position:absolute;bottom:1.6rem;left:50%;transform:translateX(-50%);
+    font-family:var(--sans);font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;
+    color:#b3a992;animation:pulse 2.6s infinite;
+  }
+
+  /* sequenced fade-ups */
+  .seq{opacity:0;transform:translateY(22px);transition:opacity 1.1s ease,transform 1.1s ease}
+  body.play .seq{opacity:1;transform:none}
+  body.play .d0{transition-delay:.4s}
+  body.play .d1{transition-delay:1s}
+  body.play .d2{transition-delay:1.7s}
+  body.play .d3{transition-delay:2.5s}
+  body.play .d4{transition-delay:3.3s}
+
+  /* ---------- SECTIONS ---------- */
+  section.panel{padding:4.5rem 1.6rem;max-width:640px;margin:0 auto;text-align:center}
+  .panel h2{
+    font-family:var(--script);font-size:2.6rem;color:var(--taupe-deep);margin-bottom:.4rem;font-weight:400;
+  }
+  .panel .sub{
+    font-family:var(--sans);font-weight:300;letter-spacing:.32em;text-transform:uppercase;
+    font-size:.68rem;color:var(--gold);margin-bottom:2.2rem;
+  }
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* countdown */
+  .count{display:flex;gap:1rem;justify-content:center;margin-top:1rem}
+  .count div{
+    background:var(--taupe-deep);color:var(--ivory);border-radius:8px;
+    min-width:68px;padding:.9rem .5rem;
+  }
+  .count b{display:block;font-size:1.7rem;font-weight:500;font-family:var(--serif)}
+  .count span{font-family:var(--sans);font-weight:300;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light)}
+
+  /* schedule */
+  .timeline{display:flex;flex-direction:column;gap:1.6rem;margin-top:.6rem}
+  .slot{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:1.2rem;text-align:left}
+  .slot time{
+    font-family:var(--sans);font-weight:400;font-size:.85rem;color:var(--gold);
+    border-right:1px solid var(--gold-light);padding-right:1rem;text-align:right;
+  }
+  .slot h3{font-size:1.25rem;font-weight:600;color:var(--taupe-deep)}
+  .slot p{font-size:.95rem;color:#8a7f6f;font-style:italic}
+
+  /* venue */
+  .venue-card{
+    background:var(--cream);border:1px solid #e6dbc2;border-radius:14px;
+    padding:2rem 1.6rem;margin-top:.4rem;
+  }
+  .venue-card h3{font-size:1.5rem;color:var(--taupe-deep);font-weight:600}
+  .venue-card p{margin:.5rem 0 1.4rem;color:#8a7f6f}
+  .btn{
+    display:inline-block;font-family:var(--sans);font-weight:400;font-size:.78rem;
+    letter-spacing:.22em;text-transform:uppercase;text-decoration:none;
+    color:var(--ivory);background:var(--taupe-deep);padding:.85rem 1.9rem;border-radius:99px;
+    border:none;cursor:pointer;transition:background .3s;
+  }
+  .btn:hover{background:#37312a}
+  .btn.gold{background:var(--gold)}
+  .btn.gold:hover{background:#a58851}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  /* rsvp */
+  .rsvp-box{display:flex;flex-direction:column;gap:1rem;align-items:center;margin-top:.5rem}
+  .rsvp-box input,.rsvp-box select{
+    font-family:var(--sans);font-weight:300;font-size:.95rem;
+    width:min(100%,340px);padding:.85rem 1.1rem;border-radius:10px;
+    border:1px solid #ddd2b9;background:#fff;color:var(--ink);
+  }
+  .rsvp-box input:focus,.rsvp-box select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  #rsvp-note{font-style:italic;color:var(--taupe-deep);min-height:1.4em;margin-top:.4rem}
+
+  footer{
+    text-align:center;padding:3.5rem 1.5rem 4.5rem;
+    background:var(--taupe-deep);color:var(--gold-light);
+  }
+  footer .fam{font-family:var(--script);font-size:2.2rem;color:var(--ivory)}
+  footer p{font-family:var(--sans);font-weight:300;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;margin-top:.9rem}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
+    .seq,.reveal{opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ENVELOPE INTRO -->
+<div id="intro" role="button" tabindex="0" aria-label="Open the invitation">
+  <div class="pane pane-a"></div>
+  <div class="pane pane-b"></div>
+  <svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="0" y1="0" x2="100" y2="100" stroke="#d8c294" stroke-width="0.4"/>
+    <line x1="0.8" y1="0" x2="100" y2="99.2" stroke="#f0e4c4" stroke-width="0.18"/>
+  </svg>
+  <svg class="wax" viewBox="0 0 200 200" aria-hidden="true">
+    <defs>
+      <radialGradient id="wg" cx="36%" cy="28%" r="82%">
+        <stop offset="0%" stop-color="#f7ecc4"/>
+        <stop offset="30%" stop-color="#e2c384"/>
+        <stop offset="60%" stop-color="#c39c55"/>
+        <stop offset="85%" stop-color="#9d783a"/>
+        <stop offset="100%" stop-color="#7c5b2a"/>
+      </radialGradient>
+      <radialGradient id="wi" cx="42%" cy="34%" r="76%">
+        <stop offset="0%" stop-color="#ecd69c"/>
+        <stop offset="55%" stop-color="#cba75c"/>
+        <stop offset="100%" stop-color="#a37d3d"/>
+      </radialGradient>
+      <filter id="waxgrain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.07 0" result="a"/>
+        <feComposite in="a" in2="SourceGraphic" operator="in"/>
+      </filter>
+      <filter id="sheen" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="7"/>
+      </filter>
+    </defs>
+    <path fill="url(#wg)" d="M103 10 C124 6 146 14 161 30 C173 42 185 55 188 73 C191 91 183 108 185 126 C187 144 177 161 160 172 C143 183 124 193 103 190 C82 187 60 183 44 169 C28 155 16 140 13 121 C10 102 16 84 24 67 C32 50 45 32 63 21 C76 13 89 12 103 10 Z"/>
+    <path fill="none" stroke="#7c5b2a" stroke-width="3" opacity=".28" d="M103 10 C124 6 146 14 161 30 C173 42 185 55 188 73 C191 91 183 108 185 126 C187 144 177 161 160 172 C143 183 124 193 103 190 C82 187 60 183 44 169 C28 155 16 140 13 121 C10 102 16 84 24 67 C32 50 45 32 63 21 C76 13 89 12 103 10 Z"/>
+    <ellipse cx="72" cy="50" rx="36" ry="17" fill="#fffbe8" opacity=".4" filter="url(#sheen)"/>
+    <circle cx="100" cy="102" r="64" fill="url(#wi)"/>
+    <circle cx="100" cy="102" r="64" fill="none" stroke="#6f5226" stroke-width="2.4" opacity=".4"/>
+    <circle cx="100" cy="102" r="60.5" fill="none" stroke="#f7e7b4" stroke-width="1.5" opacity=".65"/>
+    <circle cx="100" cy="102" r="52" fill="none" stroke="#7c5c2c" stroke-width="1.1" opacity=".5"/>
+    <text x="100" y="119.6" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="44" fill="#f6e8bd" opacity=".55" letter-spacing="2">N&amp;H</text>
+    <text x="100" y="118" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="44" fill="#5f4720" letter-spacing="2">N&amp;H</text>
+    <path fill="#000" filter="url(#waxgrain)" d="M103 10 C124 6 146 14 161 30 C173 42 185 55 188 73 C191 91 183 108 185 126 C187 144 177 161 160 172 C143 183 124 193 103 190 C82 187 60 183 44 169 C28 155 16 140 13 121 C10 102 16 84 24 67 C32 50 45 32 63 21 C76 13 89 12 103 10 Z"/>
+  </svg>
+  <div class="intro-hint">Tap the seal to open</div>
+</div>
+
+<!-- HERO / NAME REVEAL -->
+<div class="stage" id="hero">
+  <svg class="corner tl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <path d="M4 116 C4 55 55 4 116 4" stroke="#bfa065" stroke-width="1.4"/>
+    <path d="M4 92 C4 44 44 4 92 4" stroke="#dcc9a0" stroke-width="1"/>
+    <circle cx="24" cy="60" r="3.5" fill="#bfa065"/><circle cx="60" cy="24" r="3.5" fill="#bfa065"/>
+    <path d="M14 78 q8 -4 10 -14 q4 9 14 10 q-9 4 -10 14 q-4 -9 -14 -10Z" fill="#fdfaf3" stroke="#bfa065" stroke-width=".8"/>
+    <path d="M54 40 q7 -3 9 -12 q3 8 12 9 q-8 3 -9 12 q-3 -8 -12 -9Z" fill="#fdfaf3" stroke="#dcc9a0" stroke-width=".8"/>
+  </svg>
+  <svg class="corner br" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <path d="M4 116 C4 55 55 4 116 4" stroke="#bfa065" stroke-width="1.4"/>
+    <path d="M4 92 C4 44 44 4 92 4" stroke="#dcc9a0" stroke-width="1"/>
+    <circle cx="24" cy="60" r="3.5" fill="#bfa065"/><circle cx="60" cy="24" r="3.5" fill="#bfa065"/>
+    <path d="M14 78 q8 -4 10 -14 q4 9 14 10 q-9 4 -10 14 q-4 -9 -14 -10Z" fill="#fdfaf3" stroke="#bfa065" stroke-width=".8"/>
+  </svg>
+
+  <svg class="ornament seq d0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+    <g stroke="#bfa065" stroke-width="1.1" fill="none">
+      <path d="M24 6 C27 14 34 17 42 18 C34 21 28 26 24 34 C20 26 14 21 6 18 C14 17 21 14 24 6Z"/>
+      <path d="M24 12 C26 17 31 20 36 21 C31 23 26 27 24 32 C22 27 17 23 12 21 C17 20 22 17 24 12Z" stroke="#dcc9a0" stroke-width=".9"/>
+      <circle cx="24" cy="21" r="2.2" fill="#bfa065" stroke="none"/>
+      <path d="M24 34 L24 42" stroke-width=".9"/>
+    </g>
+  </svg>
+  <p class="bismillah seq d0" lang="ar">بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ</p>
+  <p class="eyebrow seq d1">Together with their families</p>
+  <h1 class="names seq d2">Nour<span class="amp">&amp;</span>Hussein</h1>
+  <p class="invite-line seq d3">joyfully invite you to celebrate their wedding</p>
+  <div class="date-block seq d4">
+    <span class="rule"></span>
+    <div class="date-mid">
+      <span class="day">Friday</span>
+      <span class="num">23</span>
+      <span class="day">April 2027</span>
+    </div>
+    <span class="rule"></span>
+  </div>
+  <div class="scroll-cue">Scroll for details</div>
+</div>
+
+<!-- COUNTDOWN -->
+<section class="panel">
+  <div class="reveal">
+    <h2>Save the Date</h2>
+    <p class="sub">Counting down the days</p>
+    <div class="count" id="count">
+      <div><b id="cd-d">–</b><span>Days</span></div>
+      <div><b id="cd-h">–</b><span>Hours</span></div>
+      <div><b id="cd-m">–</b><span>Mins</span></div>
+      <div><b id="cd-s">–</b><span>Secs</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="panel">
+  <div class="reveal">
+    <h2>The Celebration</h2>
+    <p class="sub">Evening programme</p>
+    <div class="timeline">
+      <div class="slot"><time>6:00 PM</time><div><h3>Guest Arrival</h3><p>Welcome drinks in the garden</p></div></div>
+      <div class="slot"><time>7:30 PM</time><div><h3>Entrance</h3><p>The couple's grand entrance</p></div></div>
+      <div class="slot"><time>10:00 PM</time><div><h3>Dinner</h3><p>Seated dinner under the stars</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VENUE -->
+<section class="panel">
+  <div class="reveal">
+    <h2>The Venue</h2>
+    <p class="sub">Where we'll gather</p>
+    <div class="venue-card">
+      <h3>Giza Palace</h3>
+      <p>Cairo, Egypt</p>
+      <a class="btn" href="https://www.google.com/maps/place/giza+palace/data=!4m2!3m1!1s0x14585a0ee31f43f3:0xab3f213b4d1c7a3e?sa=X&amp;ved=1t:242&amp;ictx=111" target="_blank" rel="noopener">Open in Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="panel">
+  <div class="reveal">
+    <h2>RSVP</h2>
+    <p class="sub">Kindly respond by 1 March</p>
+    <div class="rsvp-box">
+      <input id="r-name" type="text" placeholder="Your name" aria-label="Your name">
+      <select id="r-attend" aria-label="Will you attend?">
+        <option value="">Will you attend?</option>
+        <option>Joyfully accepts</option>
+        <option>Regretfully declines</option>
+      </select>
+      <button class="btn gold" id="r-send">Send RSVP</button>
+      <p id="rsvp-note" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fam">Nour &amp; Hussein</div>
+  <p>We can't wait to celebrate with you</p>
+</footer>
+
+<script>
+  // ----- envelope intro -----
+  const intro = document.getElementById('intro');
+  function openInvite(){
+    if(intro.classList.contains('opening')) return;
+    intro.classList.add('opening');
+    setTimeout(()=>{ intro.classList.add('opened'); document.body.classList.add('play'); }, 1200);
+    setTimeout(()=>{ intro.remove(); }, 2600);
+  }
+  intro.addEventListener('click', openInvite);
+  intro.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' ') openInvite(); });
+
+  // ----- countdown -----
+  const target = new Date('2027-04-23T18:00:00');
+  const cdD=document.getElementById('cd-d'), cdH=document.getElementById('cd-h'),
+        cdM=document.getElementById('cd-m'), cdS=document.getElementById('cd-s');
+  function tick(){
+    const diff = target - new Date();
+    if(diff <= 0){ document.getElementById('count').innerHTML = '<div style="min-width:auto;padding:.9rem 1.4rem"><b>Today!</b><span>See you there</span></div>'; return; }
+    const d = Math.floor(diff/86400000), h = Math.floor(diff/3600000)%24,
+          m = Math.floor(diff/60000)%60, s = Math.floor(diff/1000)%60;
+    cdD.textContent=d; cdH.textContent=h; cdM.textContent=m; cdS.textContent=s;
+    setTimeout(tick, 1000);
+  }
+  tick();
+
+  // ----- scroll reveals -----
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.2});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // ----- RSVP (writes directly to the couple's Google Sheet) -----
+  // Paste your Google Apps Script web app URL between the quotes below:
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwqvlIj3qLm8Li3kkFCLZflDKStKdpkfB9eq1wrRSF-LyJ81xNq1mvz6WEdHz3g4rFpQQ/exec';
+  const sendBtn = document.getElementById('r-send');
+  sendBtn.addEventListener('click', async ()=>{
+    const name = document.getElementById('r-name').value.trim();
+    const attend = document.getElementById('r-attend').value;
+    const note = document.getElementById('rsvp-note');
+    if(!name || !attend){ note.textContent = 'Please add your name and response.'; return; }
+    sendBtn.disabled = true; sendBtn.style.opacity = .6;
+    note.textContent = 'Sending\u2026';
+    try{
+      await fetch(SHEET_URL, {method:'POST', mode:'no-cors', body: JSON.stringify({name:name, attend:attend})});
+      note.textContent = 'Thank you, ' + name + '! Your response has been recorded.';
+      sendBtn.textContent = 'Sent \u2713';
+    }catch(err){
+      note.textContent = 'Something went wrong \u2014 please try again.';
+      sendBtn.disabled = false; sendBtn.style.opacity = 1;
+    }
+  });
+</script>
+</body>
+</html>
