@@ -351,6 +351,11 @@
         <option>Joyfully accepts</option>
         <option>Regretfully declines</option>
       </select>
+      <select id="r-plusone" aria-label="Will you be bringing a +1?">
+        <option value="">Will you be bringing a +1?</option>
+        <option>Yes</option>
+        <option>No</option>
+      </select>
       <button class="btn gold" id="r-send">Send RSVP</button>
       <p id="rsvp-note" role="status"></p>
     </div>
@@ -401,12 +406,16 @@
   sendBtn.addEventListener('click', async ()=>{
     const name = document.getElementById('r-name').value.trim();
     const attend = document.getElementById('r-attend').value;
+    const plusone = document.getElementById('r-plusone').value;
     const note = document.getElementById('rsvp-note');
     if(!name || !attend){ note.textContent = 'Please add your name and response.'; return; }
     sendBtn.disabled = true; sendBtn.style.opacity = .6;
     note.textContent = 'Sending\u2026';
     try{
       await fetch(SHEET_URL, {method:'POST', mode:'no-cors', body: JSON.stringify({name:name, attend:attend})});
+      if(plusone === 'Yes' && attend === 'Joyfully accepts'){
+        await fetch(SHEET_URL, {method:'POST', mode:'no-cors', body: JSON.stringify({name: name + ' (+1)', attend: attend})});
+      }
       note.textContent = 'Thank you, ' + name + '! Your response has been recorded.';
       sendBtn.textContent = 'Sent \u2713';
     }catch(err){
