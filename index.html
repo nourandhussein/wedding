@@ -15,6 +15,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ovo&family=Luxurious+Script&display=swap" rel="stylesheet">
@@ -634,19 +636,20 @@
     const plusone = document.getElementById('r-plusone').value;
     const note = document.getElementById('rsvp-note');
     if(!name || !attend){ note.textContent = 'Please add your name and response.'; return; }
-    sendBtn.disabled = true; sendBtn.style.opacity = .6;
-    note.textContent = 'Sending\u2026';
-    try{
-      await fetch(SHEET_URL, {method:'POST', mode:'no-cors', body: JSON.stringify({name:name, attend:attend})});
-      if(plusone === 'Yes' && attend === 'Joyfully accepts'){
-        await fetch(SHEET_URL, {method:'POST', mode:'no-cors', body: JSON.stringify({name: name + ' (+1)', attend: attend})});
-      }
-      note.textContent = 'Thank you, ' + name + '! Your response has been received.';
-      sendBtn.textContent = 'Sent \u2713';
-    }catch(err){
-      note.textContent = 'Something went wrong \u2014 please try again.';
-      sendBtn.disabled = false; sendBtn.style.opacity = 1;
+    sendBtn.disabled = true;
+    // Google's form service can take a few seconds to answer, so thank the guest straight away
+    // and let the response finish sending in the background (keepalive keeps it going even if they close the page).
+    note.textContent = 'Thank you, ' + name + '! Your response has been received.';
+    sendBtn.textContent = 'Sent \u2713';
+    const send = (n) => fetch(SHEET_URL, {method:'POST', mode:'no-cors', keepalive:true, body: JSON.stringify({name:n, attend:attend})});
+    const jobs = [send(name)];
+    if(plusone === 'Yes' && attend === 'Joyfully accepts'){
+      jobs.push(new Promise(r=>setTimeout(r,350)).then(()=>send(name + ' (+1)')));   // tiny gap keeps the +1 row under the guest's row
     }
+    Promise.all(jobs).catch(()=>{
+      note.textContent = 'We couldn\u2019t send that \u2014 please check your connection and tap again.';
+      sendBtn.textContent = 'Send RSVP'; sendBtn.disabled = false;
+    });
   });
 </script>
 </body>
