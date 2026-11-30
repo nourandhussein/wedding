@@ -536,8 +536,8 @@
       <input id="r-name" type="text" placeholder="Your name" aria-label="Your name" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done">
       <select id="r-attend" aria-label="Will you attend?" required>
         <option value="">Will you attend?</option>
-        <option>Joyfully accepts</option>
-        <option>Regretfully declines</option>
+        <option>Yes</option>
+        <option>No</option>
       </select>
       <select id="r-plusone" aria-label="Will you be bringing a +1?" required>
         <option value="">Will you be bringing a +1?</option>
@@ -643,7 +643,7 @@
     sendBtn.textContent = 'Sent \u2713';
     const send = (n) => fetch(SHEET_URL, {method:'POST', mode:'no-cors', keepalive:true, body: JSON.stringify({name:n, attend:attend})});
     const jobs = [send(name)];
-    if(plusone === 'Yes' && attend === 'Joyfully accepts'){
+    if(plusone === 'Yes' && attend === 'Yes'){
       jobs.push(new Promise(r=>setTimeout(r,350)).then(()=>send(name + ' (+1)')));   // tiny gap keeps the +1 row under the guest's row
     }
     Promise.all(jobs).catch(()=>{
