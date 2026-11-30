@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Nour &amp; Hussein — Wedding Invitation</title>
 <meta name="theme-color" content="#f4e8d8">
+<meta name="color-scheme" content="light only">
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="Friday 23 April 2027 · Giza Palace, Cairo. Tap to open your invitation.">
 <meta property="og:type" content="website">
@@ -22,6 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Ovo&family=Luxurious+Script&display=swap" rel="stylesheet">
 <style>
   :root{
+    color-scheme:light only;
     --ivory:#f9efe2;
     --cream:#f3e6d4;
     --champagne:#ecdcc6;
@@ -49,14 +51,14 @@
   /* ---------- ENVELOPE INTRO (full-screen, tap the wax seal) ---------- */
   /* ---------- OPENER: full-screen white embossed envelope (tap the seal) ---------- */
   #intro{
-    position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;
+    position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:100;overflow:hidden;cursor:pointer;
     background:#f6efe4;perspective:1100px;
     transition:opacity 1.1s cubic-bezier(.4,0,.2,1), visibility 1.1s, transform 1.1s cubic-bezier(.4,0,.2,1);
   }
   #intro.opened{opacity:0;visibility:hidden;transform:scale(1.04)}
   #intro > *{position:absolute}
   /* warm light inside the envelope */
-  .inside{inset:0;background:
+  .inside{top:0;right:0;bottom:0;left:0;inset:0;background:
     radial-gradient(ellipse 45% 28% at 50% 52%, #fffdf6 0%, #fdf3df 30%, #f4e4c8 62%, #eddcc2 100%)}
   .inside::after{content:"";position:absolute;left:50%;top:52%;width:160vmax;height:160vmax;transform:translate(-50%,-50%) scale(.15);
     background:radial-gradient(circle, #fffef9 0%, #fdf6ea 22%, rgba(249,239,226,.96) 40%, rgba(249,239,226,0) 62%);
@@ -77,10 +79,11 @@
     transition:transform 1.3s cubic-bezier(.65,0,.35,1) .3s, opacity .5s ease 1.05s}
   .flap.t{top:0;height:52.5%;transform-origin:50% 0;z-index:3}
   .flap.b{bottom:0;height:49%;transform-origin:50% 100%;z-index:2}
-  .paper{position:absolute;inset:0}
+  .paper{position:absolute;top:0;right:0;bottom:0;left:0}
   .flap.t .paper{clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#f9f6f0 0%,#f2ece2 100%)}
   .flap.b .paper{clip-path:polygon(0 100%,100% 100%,50% 0);background:linear-gradient(0deg,#f8f5ef 0%,#efe8dd 100%)}
-  .paper svg{position:absolute;inset:0;width:100%;height:100%}
+  .paper svg{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%}
+  #intro.opening .flap{filter:none}
   #intro.opening .flap.t{transform:rotateX(-100deg);opacity:0}
   #intro.opening .flap.b{transform:rotateX(100deg);opacity:0}
   .emb{fill:#fdfbf6;stroke:#fbf7f0}
@@ -118,7 +121,7 @@
 
   /* ---------- REVEAL SEQUENCE (plays after envelope) ---------- */
   .stage{
-    min-height:100svh;
+    min-height:100vh;min-height:100svh;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;padding:3rem 1.5rem;position:relative;
   }
@@ -127,13 +130,15 @@
     padding:0;overflow:hidden;background:#efe1ce;
     /* card height: full screen on wide screens; on phones the card is
        sized so only a sliver of each side is cropped and the flowers stay in view */
+    --h:min(100vh, 162vw);
     --h:min(100svh, 162vw);
   }
   .std-blur{ /* soft fill around the card */
-    position:absolute;inset:-60px;
+    position:absolute;top:-60px;right:-60px;bottom:-60px;left:-60px;inset:-60px;
     background:var(--std-img) center/cover no-repeat;
     filter:blur(28px) saturate(.9) brightness(1.04);opacity:.85;
   }
+  @supports not (height:100svh){ #hero{--h:min(100vh, 162vw)} }
   @media (max-aspect-ratio: 5/8){ /* tall phones: blend the card's top and bottom into the soft fill */
     .std-card{
       box-shadow:none;
