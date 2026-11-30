@@ -641,7 +641,7 @@
       if(plusone === 'Yes' && attend === 'Joyfully accepts'){
         await fetch(SHEET_URL, {method:'POST', mode:'no-cors', body: JSON.stringify({name: name + ' (+1)', attend: attend})});
       }
-      note.textContent = 'Thank you, ' + name + '! Your response has been recorded.';
+      note.textContent = 'Thank you, ' + name + '! Your response has been received.';
       sendBtn.textContent = 'Sent \u2713';
     }catch(err){
       note.textContent = 'Something went wrong \u2014 please try again.';
